@@ -14,7 +14,7 @@ library(mice)
 library(marginaleffects)
 library(splines)
 
-bcs70_data_imp_raw <- read.csv("C:/Users/hp/Desktop/PhD_Oslo/Research/Parental_warmth/Data/bcs70_data_imp")
+bcs70_data_imp_raw <- read.csv("/Data/bcs70_data_imp")
 
 # adjustment set
 confounders <- "+ gender + migrant_background + children_household + chronic_condition + education + employment_status + social_class + living_situation + parental_smoking + parental_alcoholuse + smoking_adol + hyperactivity + behavioral_problems + emotional_problems + mother_distress"
@@ -81,6 +81,6 @@ effect_est_nonlin <- select(longi_models_conti_nonlin, starts_with("adj_est")) %
   select(outcome,  estimate, `2.5 %`, `97.5 %`) %>% 
   mutate(across(c(estimate, `2.5 %`, `97.5 %`), 
                 ~ ifelse(outcome == "smoking", .x*100, .x)))
-write.csv(effect_est_nonlin, "C:/Users/hp/Desktop/PhD_Oslo/Research/Parental_warmth/Results/Tables/effect_est_nonlin")
+write.csv(effect_est_nonlin, "/Results/Tables/effect_est_nonlin")
 
 
