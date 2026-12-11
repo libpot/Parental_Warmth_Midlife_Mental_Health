@@ -14,7 +14,7 @@ library(haven)
 library(mice) 
 library(marginaleffects)
 
-bcs70_data_imp_raw <- read.csv("C:/Users/hp/Desktop/PhD_Oslo/Research/Parental_warmth/Data/bcs70_data_imp")
+bcs70_data_imp_raw <- read.csv("/Data/bcs70_data_imp")
 
 # adjustment set
 confounders <- "+ gender + migrant_background + children_household + chronic_condition + education + employment_status + social_class + living_situation + parental_smoking + parental_alcoholuse + smoking_adol + hyperactivity + behavioral_problems + emotional_problems"
@@ -71,7 +71,7 @@ effect_est <- select(longi_models_conti, ends_with("_est")) %>%
   select(effect, outcome, estimate, `2.5 %`, `97.5 %`) %>% 
   mutate(across(c(estimate, `2.5 %`, `97.5 %`), 
                 ~ ifelse(outcome == "smoking", .x*100, .x)))
-write.csv(effect_est, "C:/Users/hp/Desktop/PhD_Oslo/Research/Parental_warmth/Results/Tables/effect_est")
+write.csv(effect_est, "/Results/Tables/effect_est")
 
 table_effect_est <- effect_est %>% 
   mutate(across(c(estimate, `2.5 %`, `97.5 %`), 
@@ -82,7 +82,7 @@ table_effect_est <- effect_est %>%
   select(effect, outcome, estimate) %>% 
   pivot_wider(names_from = "effect",
               values_from = "estimate")
-write.csv(table_effect_est, "C:/Users/hp/Desktop/PhD_Oslo/Research/Parental_warmth/Results/Tables/table_effect_est")
+write.csv(table_effect_est, "/Results/Tables/table_effect_est")
   
   
 # Examining Positivity
@@ -110,7 +110,7 @@ prop_score_plot <- bal.plot(prop_scores,
                           scale_fill_discrete(name = "Parental warmth")
 
 ggsave(filename = "prop_score_plot.jpeg",
-       path = "C:/Users/hp/Desktop/PhD_Oslo/Research/Parental_warmth/Results", 
+       path = "/Results", 
        width = 8,
        height = 4,
        device = "jpeg",
