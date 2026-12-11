@@ -13,20 +13,20 @@ library(haven)
 library(mice) 
 
 # loading BCS70 datasets
-response_data_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/UK_GER_cohort/BCS70/response_dataset.sav")
-sweep_1_0_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/UK_GER_cohort/BCS70/sweep_1_1970_0.sav")
-sweep_2_5_mother_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/UK_GER_cohort/BCS70/sweep_2_1975_5_mother.sav")
-sweep_2_5_home_int_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/UK_GER_cohort/BCS70/sweep_2_1975_5_home_int.sav")
-sweep_2_5_deriv_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/UK_GER_cohort/BCS70/sweep_2_1975_5_derived.sav")
-sweep_2_5_tests_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/UK_GER_cohort/BCS70/sweep_2_1975_5_tests.sav")
-sweep_3_10_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/UK_GER_cohort/BCS70/sweep_3_1980_10.sav")
-sweep_3_10_tests_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/UK_GER_cohort/BCS70/sweep_3_1980_10_tests.sav")
-sweep_4_16_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/UK_GER_cohort/BCS70/sweep_4_1986_16.sav")
-sweep_6_29_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/UK_GER_cohort/BCS70/sweep_6_1999_29.sav")
-sweep_7_34_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/UK_GER_cohort/BCS70/sweep_7_2004_34.sav")
-sweep_8_38_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/UK_GER_cohort/BCS70/sweep_8_2008_38.sav")
-sweep_9_42_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/UK_GER_cohort/BCS70/sweep_9_2012_42.sav")
-sweep_10_46_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/UK_GER_cohort/BCS70/sweep_10_2016_46.sav") 
+response_data_raw <- read_sav("/BCS70/response_dataset.sav")
+sweep_1_0_raw <- read_sav("/BCS70/sweep_1_1970_0.sav")
+sweep_2_5_mother_raw <- read_sav("/BCS70/sweep_2_1975_5_mother.sav")
+sweep_2_5_home_int_raw <- read_sav("/BCS70/sweep_2_1975_5_home_int.sav")
+sweep_2_5_deriv_raw <- read_sav("/BCS70/sweep_2_1975_5_derived.sav")
+sweep_2_5_tests_raw <- read_sav("/BCS70/sweep_2_1975_5_tests.sav")
+sweep_3_10_raw <- read_sav("/BCS70/sweep_3_1980_10.sav")
+sweep_3_10_tests_raw <- read_sav("/BCS70/sweep_3_1980_10_tests.sav")
+sweep_4_16_raw <- read_sav("/BCS70/sweep_4_1986_16.sav")
+sweep_6_29_raw <- read_sav("/BCS70/sweep_6_1999_29.sav")
+sweep_7_34_raw <- read_sav("/BCS70/sweep_7_2004_34.sav")
+sweep_8_38_raw <- read_sav("/BCS70/sweep_8_2008_38.sav")
+sweep_9_42_raw <- read_sav("/BCS70/sweep_9_2012_42.sav")
+sweep_10_46_raw <- read_sav("/BCS70/sweep_10_2016_46.sav") 
 
 
 
@@ -314,8 +314,8 @@ bcs70_data <- Reduce(function(x, y) left_join(x, y, by = "bcsid"), bcs70_dfs) %>
                   smoking_adol, house_ownership, accomodation_type_10, parent_consent,
                   parental_alcoholuse, skin_problems, voting, address_residence, children, smoking, smoking_16),
                 as.factor))
-write.csv(bcs70_data, "C:/Users/hp/Desktop/PhD_Oslo/Research/Parental_warmth/Data/bcs70_warmth_data")
-bcs70_data <- read.csv("C:/Users/hp/Desktop/PhD_Oslo/Research/Parental_warmth/Data/bcs70_warmth_data")
+write.csv(bcs70_data, "/Data/bcs70_warmth_data")
+bcs70_data <- read.csv("/Data/bcs70_warmth_data")
 
 
 
@@ -357,7 +357,7 @@ sample_characteristics <- rbind(sample_characteristics_cat, sample_characteristi
                                         "psychological_wellbeing", "life_satisfaction", 
                                         "harmful_alcohol_use", "smoking"), ordered = TRUE)) %>% 
   arrange(name)
-write.csv(sample_characteristics, "C:/Users/hp/Desktop/PhD_Oslo/Research/Parental_warmth/Results/Tables/BCS_sample_characteristics")
+write.csv(sample_characteristics, "/Results/Tables/BCS_sample_characteristics")
 
 
 
@@ -375,7 +375,7 @@ missing_props <- bcs70_data %>%
                names_to = "variable",
                values_to = "value")  
 
-write.csv(missing_props, "C:/Users/hp/Desktop/PhD_Oslo/Research/Parental_warmth/Results/Tables/BCS_missing_props")
+write.csv(missing_props, "/Results/Tables/BCS_missing_props")
 
 
 
@@ -415,7 +415,7 @@ plot(Imp1)
 bcs70_data_imp_ext <- complete(Imp1, "long")
 
 # saving data: long-format
-write.csv(bcs70_data_imp_ext, "C:/Users/hp/Desktop/PhD_Oslo/Research/Parental_warmth/Data/bcs70_data_imp_ext")
+write.csv(bcs70_data_imp_ext, "/Data/bcs70_data_imp_ext")
 
 
 
