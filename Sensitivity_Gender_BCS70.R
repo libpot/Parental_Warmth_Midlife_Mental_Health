@@ -14,7 +14,7 @@ library(haven)
 library(mice) 
 library(marginaleffects)
 
-bcs70_data_imp_raw <- read.csv("C:/Users/hp/Desktop/PhD_Oslo/Research/Parental_warmth/Data/bcs70_data_imp_ext")
+bcs70_data_imp_raw <- read.csv("/Data/bcs70_data_imp_ext")
 
 # adjustment set
 confounders_gend <- "+ gender + migrant_background + children_household + chronic_condition + education + employment_status + social_class + living_situation + parental_smoking + parental_alcoholuse + depression_16 + anxiety_16 + harmful_alcohol_use_16 + smoking_16"
@@ -72,7 +72,7 @@ effect_est_gend <- select(longi_models_conti_gend, ends_with("male")) %>%
   select(gender, outcome, estimate, `2.5 %`, `97.5 %`) %>% 
   mutate(across(c(estimate, `2.5 %`, `97.5 %`), 
                 ~ ifelse(outcome == "smoking", .x*100, .x)))
-write.csv(effect_est_gend, "C:/Users/hp/Desktop/PhD_Oslo/Research/Parental_warmth/Results/Tables/effect_est_gend")
+write.csv(effect_est_gend, "/Results/Tables/effect_est_gend")
 
 table_effect_est_gend <- effect_est_gend %>% 
   mutate(across(c(estimate, `2.5 %`, `97.5 %`), 
@@ -83,6 +83,6 @@ table_effect_est_gend <- effect_est_gend %>%
   select(gender, outcome, estimate) %>% 
   pivot_wider(names_from = "gender",
               values_from = "estimate")
-write.csv(table_effect_est_gend, "C:/Users/hp/Desktop/PhD_Oslo/Research/Parental_warmth/Results/Tables/table_effect_est_gend")
+write.csv(table_effect_est_gend, "/Results/Tables/table_effect_est_gend")
 
 
