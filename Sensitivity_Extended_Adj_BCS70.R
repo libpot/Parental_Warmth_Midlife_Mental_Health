@@ -2,10 +2,11 @@
 ### Parental warmth and mental health and well-being in midlife ###
 ###################################################################
 
-#########################################
-############ Main Analyses ##############
-####### Birth Cohort Study 1970 #########
-#########################################
+################################################
+############ Sensitivity Analyses ##############
+########## EXTENDED ADJUSTMENT SET ############
+####### Birth Cohort Study 1970 ###############
+##############################################
 
 
 
@@ -14,7 +15,7 @@ library(haven)
 library(mice) 
 library(marginaleffects)
 
-bcs70_data_imp_ext_raw <- read.csv("C:/Users/hp/Desktop/PhD_Oslo/Research/Parental_warmth/Data/bcs70_data_imp_ext")
+bcs70_data_imp_ext_raw <- read.csv("/Data/bcs70_data_imp_ext")
 
 # adjustment set
 confounders <- "+ gender + migrant_background + children_household + chronic_condition + education + employment_status + social_class + living_situation + parental_smoking + parental_alcoholuse + depression_16 + anxiety_16 + harmful_alcohol_use_16 + smoking_16"
@@ -82,7 +83,7 @@ effect_est_mh16 <- select(longi_models_conti, contains("_est")) %>%
   select(effect, outcome, estimate, `2.5 %`, `97.5 %`) %>% 
   mutate(across(c(estimate, `2.5 %`, `97.5 %`), 
                 ~ ifelse(outcome == "smoking", .x*100, .x)))
-write.csv(effect_est_mh16, "C:/Users/hp/Desktop/PhD_Oslo/Research/Parental_warmth/Results/Tables/effect_est_mh16")
+write.csv(effect_est_mh16, "/Results/Tables/effect_est_mh16")
 
 
 table_effect_est_mh16 <- effect_est_mh16 %>% 
@@ -90,5 +91,5 @@ table_effect_est_mh16 <- effect_est_mh16 %>%
                 ~ formatC(round(.x, 2), format = "f", digits = 2)),
          estimate = paste0(estimate, " (", `2.5 %`, ", ", `97.5 %`, ")")) %>% 
   select(outcome, estimate)
-write.csv(table_effect_est_mh16, "C:/Users/hp/Desktop/PhD_Oslo/Research/Parental_warmth/Results/Tables/table_effect_est_mh16")
+write.csv(table_effect_est_mh16, "/Results/Tables/table_effect_est_mh16")
 
