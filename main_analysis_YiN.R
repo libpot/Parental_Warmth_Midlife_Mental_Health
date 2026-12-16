@@ -13,10 +13,10 @@ library(marginaleffects) # average effects
 library(CMAverse)
 library(patchwork)
 
-UiN_data_weights <- read.csv("N:/durable/Data_analyses/Libor/Social_Gradient_Mental_Health_Lifespan/data/UiN_data_IPAW")
-warmth_linked_data_imp_raw <- read.csv("N:/durable/Data_analyses/Libor/Parental_Warmth/Data/warmth_linked_data_imp") %>% 
+UiN_data_weights <- read.csv("/data/UiN_data_IPAW")
+warmth_linked_data_imp_raw <- read.csv("/Data/warmth_linked_data_imp") %>% 
   merge(., UiN_data_weights, by = "id")
-warmth_linked_data_raw <- read.csv("N:/durable/Data_analyses/Libor/Parental_Warmth/Data/YiN_warmth_linked_data") %>% 
+warmth_linked_data_raw <- read.csv("/Data/YiN_warmth_linked_data") %>% 
   merge(., UiN_data_weights, by = "id")
 
 
@@ -83,7 +83,7 @@ effect_est <- select(longi_models_conti, ends_with("_est")) %>%
   mutate(effect = ifelse(effect == "unadj_est", "unadjusted", "adjusted"),
     across(c(estimate, `2.5 %`, `97.5 %`), 
                   ~ ifelse(outcome == "smoking_5", .x * 100, .x))) 
-write.csv(effect_est, "N:/durable/Data_analyses/Libor/Parental_Warmth/Results/Tables/effect_est")
+write.csv(effect_est, "/Results/Tables/effect_est")
 
 table_effect_est <- effect_est %>% 
   mutate(across(c(estimate, `2.5 %`, `97.5 %`), 
@@ -92,18 +92,18 @@ table_effect_est <- effect_est %>%
   select(effect, outcome, estimate) %>% 
   pivot_wider(names_from = "effect",
               values_from = "estimate")
-write.csv(table_effect_est, "N:/durable/Data_analyses/Libor/Parental_Warmth/Results/Tables/table_effect_est")
+write.csv(table_effect_est, "/Results/Tables/table_effect_est")
 
 
 
 ############################
 ### VISUALIZING RESULTS ###
 
-effect_est <- read_csv("N:/durable/Data_analyses/Libor/Parental_Warmth/Results/Tables/effect_est") %>% 
+effect_est <- read_csv("/Results/Tables/effect_est") %>% 
 mutate(across(c(estimate, `2.5 %`, `97.5 %`), 
               ~ ifelse(outcome == "selfesteem_5", -.x, .x)))
 
-BCS_effect_est <- read_csv("N:/durable/Data_analyses/Libor/Parental_Warmth/Results/Tables/effect_est_mh16")[,-1]
+BCS_effect_est <- read_csv("/Results/Tables/effect_est_mh16")[,-1]
 
 plot_effect_estimates_YiN <- effect_est %>% 
   filter(outcome != "antidepressants", outcome != "anxiolytics") %>% 
@@ -195,7 +195,7 @@ plot_effect_est <- gridExtra::grid.arrange(plot_effect_estimates_BCS,
 
 ggsave(filename = "plot_effect_est.jpeg",
        plot_effect_est,
-       path = "N:/durable/Data_analyses/Libor/Parental_Warmth/Results/Graphs", 
+       path = "/Results/Graphs", 
        width = 16,
        height = 8,
        device = "jpeg",
@@ -229,7 +229,7 @@ prop_plot <- bal.plot(prop_scores,
                            scale_fill_discrete(name = "Parental Warmth")
 
 ggsave(filename = "prop_plot.jpeg",
-       path = "N:/durable/Data_analyses/Libor/Parental_Warmth/Results/Graphs", 
+       path = "/Results/Graphs", 
        width = 8, 
        height = 4,  
        bg="white",
@@ -240,7 +240,7 @@ ggsave(filename = "prop_plot.jpeg",
 ### CAUSAL MEDIATION ANALYSIS ###
 #################################
 
-YiN_warmth_data <- read.csv("N:/durable/Data_analyses/Libor/Parental_Warmth/Data/YiN_warmth_data")
+YiN_warmth_data <- read.csv("/Data/YiN_warmth_data")
 confounders_med <- c("baseline_age", "gender", "ethnicity", "siblings", "chronic_condition", "parental_education", "parental_employment", "parental_occupation", "living_situation", "parental_smoking", "parental_alcoholuse", "soc_connections_1", "anxiety_1", "depression_1", "selfesteem_1", "loneliness_1", "smoking_1", "harmful_alcoholuse_1")
 
 # preparing the dataset
