@@ -17,10 +17,10 @@ library(marginaleffects) # average effects
 library(CMAverse)
 library(patchwork)
 
-UiN_data_weights <- read.csv("N:/durable/Data_analyses/Libor/Social_Gradient_Mental_Health_Lifespan/data/UiN_data_IPAW")
-warmth_linked_data_imp_raw <- read.csv("N:/durable/Data_analyses/Libor/Parental_Warmth/Data/warmth_linked_data_imp") %>% 
+UiN_data_weights <- read.csv("/data/UiN_data_IPAW")
+warmth_linked_data_imp_raw <- read.csv("/Data/warmth_linked_data_imp") %>% 
   merge(., UiN_data_weights, by = "id")
-warmth_linked_data_raw <- read.csv("N:/durable/Data_analyses/Libor/Parental_Warmth/Data/YiN_warmth_linked_data") %>% 
+warmth_linked_data_raw <- read.csv("/Data/YiN_warmth_linked_data") %>% 
   merge(., UiN_data_weights, by = "id")
 
 
@@ -83,7 +83,7 @@ effect_est_gend <- select(longi_models_conti_gend, ends_with("male")) %>%
   mutate(gender = ifelse(gender == "adj_est_female", "female", "male"),
          across(c(estimate, `2.5 %`, `97.5 %`), 
                 ~ ifelse(outcome == "smoking_5", .x * 100, .x))) 
-write.csv(effect_est_gend, "N:/durable/Data_analyses/Libor/Parental_Warmth/Results/Tables/effect_est_gend")
+write.csv(effect_est_gend, "/Results/Tables/effect_est_gend")
 
 table_effect_est_gend <- effect_est_gend %>% 
   mutate(across(c(estimate, `2.5 %`, `97.5 %`), 
@@ -92,4 +92,4 @@ table_effect_est_gend <- effect_est_gend %>%
   select(gender, outcome, estimate) %>% 
   pivot_wider(names_from = "gender",
               values_from = "estimate")
-write.csv(table_effect_est_gend, "N:/durable/Data_analyses/Libor/Parental_Warmth/Results/Tables/table_effect_est_gend")
+write.csv(table_effect_est_gend, "/Results/Tables/table_effect_est_gend")
