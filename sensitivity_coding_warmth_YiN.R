@@ -17,8 +17,8 @@ library(CMAverse)
 library(splines)
 
 # loading the data
-UiN_data_isei <- read.csv("N:/durable/Data_analyses/Libor/Social_Gradient_Mental_Health_Lifespan/data/UiN_data_isei")[,c("id","isei_orig")] 
-UiN_data_orig <- read_sav("N:/durable/Data_analyses/Libor/data/UiN_regfile_030124.sav") %>% 
+UiN_data_isei <- read.csv("/data/UiN_data_isei")[,c("id","isei_orig")] 
+UiN_data_orig <- read_sav("/data/UiN_regfile_030124.sav") %>% 
   left_join(., UiN_data_isei, by = "id")
 
 
@@ -146,7 +146,7 @@ YiN_warmth_data_sens <- UiN_data_orig %>%
          PBI1_06:PBI1_10,  
          starts_with(c("soc_connections", 
                        "anxiety", "depression", "selfesteem", "loneliness", "smoking", "harmful_alcoholuse")))
-write.csv(YiN_warmth_data_sens, "N:/durable/Data_analyses/Libor/Parental_Warmth/Data/YiN_warmth_data")
+write.csv(YiN_warmth_data_sens, "/Data/YiN_warmth_data")
 
 
 
@@ -183,15 +183,15 @@ plot(Imp1)
 
 YiN_warmth_data_sens_imp <- complete(Imp1, action = "long", include = FALSE)
 # saving data: long-format
-write.csv(YiN_warmth_data_sens_imp, "N:/durable/Data_analyses/Libor/Parental_Warmth/Data/YiN_warmth_data_sens_imp")
+write.csv(YiN_warmth_data_sens_imp, "/Data/YiN_warmth_data_sens_imp")
 
 
 
 #####################
 ### MAIN ANALYSES ###
 
-UiN_data_weights <- read.csv("N:/durable/Data_analyses/Libor/Social_Gradient_Mental_Health_Lifespan/data/UiN_data_IPAW")
-YiN_warmth_data_sens_imp <- read.csv("N:/durable/Data_analyses/Libor/Parental_Warmth/Data/YiN_warmth_data_sens_imp") %>% 
+UiN_data_weights <- read.csv("/data/UiN_data_IPAW")
+YiN_warmth_data_sens_imp <- read.csv("/Data/YiN_warmth_data_sens_imp") %>% 
   merge(., UiN_data_weights, by = "id")
 
 
@@ -262,7 +262,7 @@ effect_est_warm_bin <- select(longi_models_conti_warm_bin, ends_with("_est")) %>
   mutate(effect = ifelse(effect == "unadj_est", "unadjusted", "adjusted"),
          across(c(estimate, `2.5 %`, `97.5 %`), 
                 ~ ifelse(outcome == "smoking_5", .x * 100, .x))) 
-write.csv(effect_est_warm_bin, "N:/durable/Data_analyses/Libor/Parental_Warmth/Results/Tables/effect_est_warm_bin")
+write.csv(effect_est_warm_bin, "/Results/Tables/effect_est_warm_bin")
 
 table_effect_est_warm_bin <- effect_est_warm_bin %>% 
   mutate(across(c(estimate, `2.5 %`, `97.5 %`), 
@@ -271,7 +271,7 @@ table_effect_est_warm_bin <- effect_est_warm_bin %>%
   select(effect, outcome, estimate) %>% 
   pivot_wider(names_from = "effect",
               values_from = "estimate")
-write.csv(table_effect_est_warm_bin, "N:/durable/Data_analyses/Libor/Parental_Warmth/Results/Tables/table_effect_est_warm_bin")
+write.csv(table_effect_est_warm_bin, "/Results/Tables/table_effect_est_warm_bin")
 
 
 
