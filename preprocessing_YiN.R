@@ -11,10 +11,10 @@ library(tidyverse) # data pre-processing
 library(mice) # multiple imputation
 
 # loading the data
-UiN_data_isei <- read.csv("N:/durable/Data_analyses/Libor/Social_Gradient_Mental_Health_Lifespan/data/UiN_data_isei")[,c("id","isei_orig")] 
-UiN_data_orig <- read_sav("N:/durable/Data_analyses/Libor/data/UiN_regfile_030124.sav") %>% 
+UiN_data_isei <- read.csv("/data/UiN_data_isei")[,c("id","isei_orig")] 
+UiN_data_orig <- read_sav("/data/UiN_regfile_030124.sav") %>% 
   left_join(., UiN_data_isei, by = "id")
-NorPD_UiO_agg_orig <- read_sav("N:/durable/Data_analyses/Libor/Chronic_Loneliness_Health_Adulthood/Data/NorPD_UiO_disaggregated_300316.sav")
+NorPD_UiO_agg_orig <- read_sav("/NorPD_UiO_disaggregated_300316.sav")
 
 
 
@@ -145,7 +145,7 @@ YiN_warmth_data <- UiN_data_orig %>%
          warmth_care,  
          starts_with(c("soc_connections", 
                        "anxiety", "depression", "selfesteem", "loneliness", "smoking", "harmful_alcoholuse")))
-write.csv(YiN_warmth_data, "N:/durable/Data_analyses/Libor/Parental_Warmth/Data/YiN_warmth_data")
+write.csv(YiN_warmth_data, "/Data/YiN_warmth_data")
 
 
 ### Prescriptions for psychiatric medications ###
@@ -178,7 +178,7 @@ NorPD_outcomes <- NorPD_tidy %>%
   pivot_wider(names_from = med_out, 
               values_from = event) %>% 
   mutate(across(antidepressants:anxiolytics, ~ ifelse(is.na(.x), 0, .x)))
-write.csv(NorPD_outcomes, "N:/durable/Data_analyses/Libor/Parental_Warmth/Data/YiN_warmth_NorPD_data")
+write.csv(NorPD_outcomes, "/Data/YiN_warmth_NorPD_data")
 
 NorPD_linkage <- NorPD_UiO_agg_orig %>% 
   distinct_at(vars(id), .keep_all = T) %>% 
@@ -202,7 +202,7 @@ UiN_data_orig_link <- UiN_data_orig %>%
 NorPD_linked_outcomes <- left_join(UiN_data_orig_link, NorPD_linkage, by = "combi")[, c("id", "antidepressants", "anxiolytics")] %>% 
   mutate(across(c(antidepressants, anxiolytics), ~ as.factor(.x)))
 YiN_warmth_linked_data <- left_join(YiN_warmth_data, NorPD_linked_outcomes, by = "id")
-write.csv(YiN_warmth_linked_data, "N:/durable/Data_analyses/Libor/Parental_Warmth/Data/YiN_warmth_linked_data")
+write.csv(YiN_warmth_linked_data, "/Data/YiN_warmth_linked_data")
 
 
 
@@ -247,7 +247,7 @@ sample_characteristics <- rbind(sample_characteristics_cat, sample_characteristi
                                         "anxiety_1", "depression_1",  "selfesteem_1", "loneliness_1", "smoking_1", "harmful_alcoholuse_1", "antidepressants", "anxiolytics"), ordered = TRUE)) %>%
   arrange(name) %>% 
   select(-median) 
-write.csv(sample_characteristics, "N:/durable/Data_analyses/Libor/Parental_Warmth/Results/Tables/sample_characteristics")
+write.csv(sample_characteristics, "/Results/Tables/sample_characteristics")
 
  
 
@@ -276,7 +276,7 @@ missing_proportions_table <- missing_proportions_long %>%
   separate(variable, into = c("name", "wave"), sep = "_(?=\\d+$)") %>% 
   pivot_wider(names_from = "wave",
               values_from = "value") 
-write.csv(missing_proportions_table, "N:/durable/Data_analyses/Libor/Parental_Warmth/Results/Tables/missing_prop")
+write.csv(missing_proportions_table, "/Results/Tables/missing_prop")
 
 
 
@@ -315,4 +315,4 @@ plot(Imp1)
 
 warmth_linked_data_imp <- complete(Imp1, action = "long", include = FALSE)
 # saving data: long-format
-write.csv(warmth_linked_data_imp, "N:/durable/Data_analyses/Libor/Parental_Warmth/Data/warmth_linked_data_imp")
+write.csv(warmth_linked_data_imp, "/Data/warmth_linked_data_imp")
