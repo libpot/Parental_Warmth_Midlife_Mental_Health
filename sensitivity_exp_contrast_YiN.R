@@ -16,10 +16,10 @@ library(mice) # multiple imputation
 library(marginaleffects) # average effects
 
 
-UiN_data_weights <- read.csv("N:/durable/Data_analyses/Libor/Social_Gradient_Mental_Health_Lifespan/data/UiN_data_IPAW")
-warmth_linked_data_imp_raw <- read.csv("N:/durable/Data_analyses/Libor/Parental_Warmth/Data/warmth_linked_data_imp") %>% 
+UiN_data_weights <- read.csv("/data/UiN_data_IPAW")
+warmth_linked_data_imp_raw <- read.csv("/Data/warmth_linked_data_imp") %>% 
   merge(., UiN_data_weights, by = "id")
-warmth_linked_data_raw <- read.csv("N:/durable/Data_analyses/Libor/Parental_Warmth/Data/YiN_warmth_linked_data") %>% 
+warmth_linked_data_raw <- read.csv("/Data/YiN_warmth_linked_data") %>% 
   merge(., UiN_data_weights, by = "id")
 
 
@@ -74,11 +74,11 @@ effect_est_exp_contr <- select(longi_models_conti_exp_contr, ends_with("_est")) 
   select(outcome, estimate, `2.5 %`, `97.5 %`) %>% 
   mutate(across(c(estimate, `2.5 %`, `97.5 %`), 
                 ~ ifelse(outcome == "smoking_5", .x * 100, .x))) 
-write.csv(effect_est_exp_contr, "N:/durable/Data_analyses/Libor/Parental_Warmth/Results/Tables/effect_est_exp_contr")
+write.csv(effect_est_exp_contr, "/Results/Tables/effect_est_exp_contr")
 
 table_effect_est_exp_contr <- effect_est_exp_contr %>% 
   mutate(across(c(estimate, `2.5 %`, `97.5 %`), 
                 ~ formatC(round(.x, 2), format = "f", digits = 2)),
          estimate = paste0(estimate, " (", `2.5 %`, ", ", `97.5 %`, ")")) %>% 
   select(outcome, estimate)
-write.csv(table_effect_est_exp_contr, "N:/durable/Data_analyses/Libor/Parental_Warmth/Results/Tables/table_effect_est_exp_contr")
+write.csv(table_effect_est_exp_contr, "/Results/Tables/table_effect_est_exp_contr")
