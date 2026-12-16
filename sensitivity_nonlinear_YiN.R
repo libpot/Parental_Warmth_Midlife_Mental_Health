@@ -16,10 +16,10 @@ library(marginaleffects) # average effects
 library(CMAverse)
 library(splines)
 
-UiN_data_weights <- read.csv("N:/durable/Data_analyses/Libor/Social_Gradient_Mental_Health_Lifespan/data/UiN_data_IPAW")
-warmth_linked_data_imp_raw <- read.csv("N:/durable/Data_analyses/Libor/Parental_Warmth/Data/warmth_linked_data_imp") %>% 
+UiN_data_weights <- read.csv("/data/UiN_data_IPAW")
+warmth_linked_data_imp_raw <- read.csv("/Data/warmth_linked_data_imp") %>% 
   merge(., UiN_data_weights, by = "id")
-warmth_linked_data_raw <- read.csv("N:/durable/Data_analyses/Libor/Parental_Warmth/Data/YiN_warmth_linked_data") %>% 
+warmth_linked_data_raw <- read.csv("/Data/YiN_warmth_linked_data") %>% 
   merge(., UiN_data_weights, by = "id")
 
 
@@ -110,7 +110,7 @@ effect_est_nonlin <- select(longi_models_conti_nonlin, starts_with("adj_est")) %
                 ~ ifelse(outcome == "smoking_5", .x * 100, .x)),
          across(c(estimate, `2.5 %`, `97.5 %`),
                 ~ ifelse(contrast %in% c("0 - -0.5", "0 - -1", "0 - -1.5"), -.x, .x))) 
-write.csv(effect_est_nonlin, "N:/durable/Data_analyses/Libor/Parental_Warmth/Results/Tables/effect_est_nonlin")
+write.csv(effect_est_nonlin, "/Results/Tables/effect_est_nonlin")
 
 
 ref_eff <- data.frame(effect = "adj_est_0", outcome = unique(effect_est_nonlin$outcome), 
@@ -164,7 +164,7 @@ plot_effect_nonlin_YiN <- effect_est_nonlin %>%
 
 ggsave(filename = "plot_effect_nonlin_YiN.jpeg",
        plot_effect_nonlin_YiN,
-       path = "N:/durable/Data_analyses/Libor/Parental_Warmth/Results/Graphs", 
+       path = "/Results/Graphs", 
        width = 8,
        height = 12,
        device = "jpeg",
